@@ -10,9 +10,5 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm install
       - run: npm run build
-      - uses: FirebaseExtended/action-hosting-deploy@v0
-        with:
-          repoToken: '${{ secrets.GITHUB_TOKEN }}'
-          firebaseServiceAccount: '${{ secrets.FIREBASE_SERVICE_ACCOUNT_TESTAPPS_7BB06 }}'
-          channelId: live
-          projectId: testapps-7bb06
+      - name: Deploy to Firebase
+        run: npx firebase-tools deploy --only hosting --token "${{ secrets.FIREBASE_SERVICE_ACCOUNT_TESTAPPS_7BB06 }}" --project testapps-7bb06
